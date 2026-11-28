@@ -18,4 +18,6 @@ locals {
   deployers_policy_arn  = try(data.ns_connection.cluster_namespace.outputs.deployers_policy_arn, "")
   use_roles             = local.deployers_policy_arn != ""
   log_retention_in_days = try(data.ns_connection.cluster.outputs.log_retention_in_days, 90)
+  // Clusters that predate the output are treated as having Container Insights on (the old hard-coded behavior).
+  container_insights_enabled = try(data.ns_connection.cluster.outputs.container_insights_enabled, true)
 }
