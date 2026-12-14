@@ -90,3 +90,19 @@ This grace period can prevent the service scheduler from marking tasks as unheal
 The default value is 0. This will not be used if not configured with a load balancer.
 EOF
 }
+
+variable "cpu_architecture" {
+  type        = string
+  default     = ""
+  description = <<EOF
+The CPU architecture of the Fargate tasks: `X86_64` or `ARM64` (Graviton).
+Leave blank to keep the AWS default (`X86_64`) and the existing task definition unchanged.
+Setting this registers a new task definition revision; the container image must be built for the chosen architecture.
+`ARM64` requires Fargate platform version 1.4.0 or later.
+EOF
+
+  validation {
+    condition     = contains(["", "X86_64", "ARM64"], var.cpu_architecture)
+    error_message = "cpu_architecture must be blank, X86_64, or ARM64."
+  }
+}

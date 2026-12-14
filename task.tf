@@ -45,6 +45,15 @@ resource "aws_ecs_task_definition" "this" {
   tags                     = local.task_tags
   task_role_arn            = aws_iam_role.task.arn
 
+  dynamic "runtime_platform" {
+    for_each = var.cpu_architecture == "" ? [] : [var.cpu_architecture]
+
+    content {
+      operating_system_family = "LINUX"
+      cpu_architecture        = runtime_platform.value
+    }
+  }
+
   dynamic "ephemeral_storage" {
     for_each = var.ephemeral_storage > 20 ? [var.ephemeral_storage] : []
 
